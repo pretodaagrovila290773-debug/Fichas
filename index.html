@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulador de Crédito | Consultoria Digital</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
     <style>
         :root {
             --brand-blue: #0057FF;
             --brand-blue-dark: #003BB5;
             --brand-blue-light: #EAF1FF;
-            --bg-gray: #F9FAFB;
+            --bg-gray: #F8FAFC;
         }
 
         body { 
@@ -27,7 +28,7 @@
         .btn-primary { 
             background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%); 
             transition: all 0.2s ease; 
-            box-shadow: 0 4px 12px rgba(0, 87, 255, 0.2);
+            box-shadow: 0 4px 14px rgba(0, 87, 255, 0.25);
         }
         .btn-primary:hover { 
             filter: brightness(1.1);
@@ -35,7 +36,7 @@
         }
         
         .card-choice { 
-            border: 1px solid #E5E7EB; 
+            border: 1.5px solid #E2E8F0; 
             background: white;
             transition: all 0.2s ease; 
             position: relative; 
@@ -52,13 +53,14 @@
         
         input[type="range"] { 
             accent-color: var(--brand-blue); 
-            height: 6px;
-            border-radius: 5px;
-            background: #e2e8f0;
+            height: 8px;
+            border-radius: 6px;
+            background: #E2E8F0;
         }
 
-        .term-badge { cursor: pointer; border: 1px solid #E5E7EB; transition: all 0.2s; user-select: none; }
-        .term-badge.active { background: var(--brand-blue); color: white; border-color: var(--brand-blue); }
+        .term-badge { cursor: pointer; border: 1.5px solid #E2E8F0; transition: all 0.2s; user-select: none; }
+        .term-badge:hover { border-color: var(--brand-blue); color: var(--brand-blue); }
+        .term-badge.active { background: var(--brand-blue); color: white; border-color: var(--brand-blue); shadow: 0 2px 8px rgba(0, 87, 255, 0.3); }
         
         #custom-alert {
             display: none;
@@ -69,110 +71,184 @@
             z-index: 100;
             padding: 0.75rem 1.5rem;
             border-radius: 0.75rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.4);
             animation: slideInDown 0.3s ease;
         }
         @keyframes slideInDown { from { transform: translate(-50%, -100%); } to { transform: translate(-50%, 0); } }
+
+        /* Animações e Efeitos Tecnológicos para a Tela de Análise */
+        .tech-loader-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto;
+        }
+        
+        .tech-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: #0057FF;
+            border-right-color: #3B82F6;
+            animation: spin 1.2s linear infinite;
+        }
+        
+        .tech-ring-reverse {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-bottom-color: #10B981;
+            border-left-color: #34D399;
+            animation: spin-reverse 1.8s linear infinite;
+        }
+
+        .tech-core {
+            position: absolute;
+            inset: 20px;
+            background: radial-gradient(circle, rgba(0,87,255,0.15) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0057FF;
+        }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        
+        .pulse-button {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 18px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #0057FF, transparent);
+            animation: scan 2s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(80px); opacity: 0; }
+        }
     </style>
 </head>
-<body class="text-slate-800 overflow-x-hidden">
+<body class="text-slate-800 overflow-x-hidden antialiased">
 
     <!-- Mensagem de Erro Customizada -->
     <div id="custom-alert" class="bg-red-500 text-white font-semibold text-sm"></div>
 
-    <!-- AVISO DE TRANSPARÊNCIA -->
-    <header class="bg-blue-50 border-b border-blue-100 text-blue-800 text-[10px] md:text-xs py-2 px-4 text-center font-medium tracking-wide">
-        
-    </header>
-
     <!-- Nav -->
-    <nav class="sticky top-0 z-50 bg-white border-b border-gray-100 py-4 px-6">
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 py-3.5 px-4 md:px-6 shadow-sm">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
             <div class="flex items-center gap-3">
-
-    <img 
-        src="http://www.feebpr.org.br/images/media/583464378693169a708217.jpg" 
-        alt="Logo" 
-        class="h-10 w-auto object-contain"
-    >
-
-    <span class="text-xl font-bold text-[#0057FF] tracking-tight">
-        Portal<span class="text-slate-400 font-medium">Consignado</span>
-    </span>
-
-</div>
-            <div class="hidden md:flex items-center gap-6">
-                <div class="text-right">
-                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Consultoria Digital</p>
-                    <p class="text-xs font-semibold text-green-500 flex items-center gap-1 justify-end">
-                        <span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span> Disponível agora
-                    </p>
-                </div>
+                <img 
+                    src="http://www.feebpr.org.br/images/media/583464378693169a708217.jpg" 
+                    alt="Logo" 
+                    class="h-9 w-auto object-contain"
+                >
+                <span class="text-xl font-black text-[#0057FF] tracking-tight">
+                    Portal<span class="text-slate-400 font-medium">Consignado</span>
+                </span>
             </div>
+
+            <!-- Botão de WhatsApp no Topo -->
+            <a href="https://wa.me/5519993585660?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20simula%C3%A7%C3%A3o%20de%20cr%C3%A9dito%20consignado." 
+               target="_blank" 
+               class="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-xs md:text-sm font-bold px-3.5 py-2 md:px-4 md:py-2.5 rounded-xl transition-all shadow-md shadow-green-500/20 active:scale-95">
+                <svg class="w-4 h-4 md:w-5 md:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span>Falar no WhatsApp</span>
+            </a>
         </div>
     </nav>
 
     <!-- Main -->
-    <main class="max-w-7xl mx-auto px-6 py-10 lg:py-16">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
+    <main class="max-w-7xl mx-auto px-4 md:px-6 py-8 lg:py-14">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             <!-- Conteúdo Esquerda -->
-            <div class="lg:col-span-5 space-y-8">
-                <div class="space-y-4">
-                    <h1 class="text-4xl md:text-5xl font-bold text-slate-900 leading-[1.15] tracking-tight">
+            <div class="lg:col-span-5 space-y-6 md:space-y-8">
+                <div class="space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-100 text-[#0057FF] text-xs font-bold rounded-full">
+                        <span class="w-2 h-2 bg-[#0057FF] rounded-full animate-ping"></span> Sistema Inteligente de Crédito
+                    </span>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
                         Crédito consignado <br><span class="text-[#0057FF]">sem burocracia.</span>
                     </h1>
-                    <p class="text-lg text-slate-500 leading-relaxed max-w-md">
-                        Encontre as menores taxas do mercado e receba suporte personalizado de especialistas para sua melhor escolha.
+                    <p class="text-base md:text-lg text-slate-500 leading-relaxed max-w-md">
+                        Simule em segundos, encontre as menores taxas e receba a liberação direto pelo aplicativo de contrato.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="p-3 bg-white rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
-                        <span class="text-lg">🛡️</span>
-                        <span class="text-[11px] font-semibold text-slate-600">Simulação Segura</span>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3.5 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">🛡️</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">100% Seguro</p>
+                            <p class="text-[10px] text-slate-400">Proteção de Dados</p>
+                        </div>
                     </div>
-                    <div class="p-3 bg-white rounded-xl border border-gray-100 shadow-sm flex items-center gap-3">
-                        <span class="text-lg">⚡</span>
-                        <span class="text-[11px] font-semibold text-slate-600">Resposta Rápida</span>
+                    <div class="p-3.5 bg-white rounded-2xl border border-slate-100 shadow-sm flex items-center gap-3">
+                        <span class="text-xl">⚡</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-800">Análise Digital</p>
+                            <p class="text-[10px] text-slate-400">Resposta em Segundos</p>
+                        </div>
                     </div>
                 </div>
 
-                <div class="text-[10px] text-slate-400 leading-relaxed border-l-2 border-blue-200 pl-4 py-1">
-                    *Análise de crédito simplificada. Operamos de acordo com as normas do Banco Central.
+                <div class="text-[10px] text-slate-400 leading-relaxed border-l-2 border-blue-500/40 pl-3.5 py-1">
+                    *Análise automatizada de crédito via API de consulta. Operação 100% regulamentada pelo Banco Central do Brasil.
                 </div>
             </div>
 
             <!-- Formulário -->
             <div class="lg:col-span-7" id="form-container">
-                <div class="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-gray-100 overflow-hidden">
+                <div class="bg-white rounded-3xl shadow-xl shadow-blue-900/5 border border-slate-100 overflow-hidden">
                     
                     <!-- Progresso -->
-                    <div class="bg-gray-50 border-b border-gray-100 p-6">
-                        <div class="flex justify-between items-center mb-3">
-                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest" id="step-label">Passo 1 de 6</p>
-                            <span class="text-[10px] font-bold text-[#0057FF]" id="step-percentage">15%</span>
+                    <div class="bg-slate-50 border-b border-slate-100 p-5 md:p-6">
+                        <div class="flex justify-between items-center mb-2.5">
+                            <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest" id="step-label">Passo 1 de 6</p>
+                            <span class="text-[10px] font-extrabold text-[#0057FF]" id="step-percentage">15%</span>
                         </div>
                         <div class="flex gap-1.5" id="progress-dots"></div>
                     </div>
 
-                    <form id="pro-form" class="p-6 md:p-10 min-h-[480px] flex flex-col justify-between">
+                    <form id="pro-form" class="p-6 md:p-10 min-h-[460px] flex flex-col justify-between">
                         
                         <!-- ETAPA 1: PERFIL -->
                         <div id="step-1" class="step-content active">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-6">Como você recebe sua renda?</h2>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">Como você recebe sua renda?</h2>
+                            <p class="text-xs text-slate-500 mb-6">Selecione seu tipo de benefício para calcularmos a margem exata.</p>
                             <div class="grid gap-3">
-                                <button type="button" onclick="selectOption('perfil', 'Aposentado')" class="card-choice p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
-                                    <div class="w-12 h-12 bg-blue-50 text-xl rounded-xl flex items-center justify-center transition-transform">👴</div>
-                                    <span class="text-base font-semibold text-slate-700">Aposentado INSS</span>
+                                <button type="button" onclick="selectOption('perfil', 'Aposentado INSS')" class="card-choice p-4 md:p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
+                                    <div class="w-12 h-12 bg-blue-50 text-2xl rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">👴</div>
+                                    <div>
+                                        <span class="text-base font-bold text-slate-800 block">Aposentado INSS</span>
+                                        <span class="text-xs text-slate-400">Aposentadoria por idade ou tempo</span>
+                                    </div>
                                 </button>
-                                <button type="button" onclick="selectOption('perfil', 'Pensionista')" class="card-choice p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
-                                    <div class="w-12 h-12 bg-blue-50 text-xl rounded-xl flex items-center justify-center transition-transform">👵</div>
-                                    <span class="text-base font-semibold text-slate-700">Pensionista</span>
+                                <button type="button" onclick="selectOption('perfil', 'Pensionista INSS')" class="card-choice p-4 md:p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
+                                    <div class="w-12 h-12 bg-blue-50 text-2xl rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">👵</div>
+                                    <div>
+                                        <span class="text-base font-bold text-slate-800 block">Pensionista INSS</span>
+                                        <span class="text-xs text-slate-400">Pensão por morte do INSS</span>
+                                    </div>
                                 </button>
-                                <button type="button" onclick="selectOption('perfil', 'BPC/LOAS')" class="card-choice p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
-                                    <div class="w-12 h-12 bg-blue-50 text-xl rounded-xl flex items-center justify-center transition-transform">♿</div>
-                                    <span class="text-base font-semibold text-slate-700">Beneficiário BPC/LOAS</span>
+                                <button type="button" onclick="selectOption('perfil', 'Beneficiário BPC/LOAS')" class="card-choice p-4 md:p-5 rounded-2xl flex items-center gap-4 group w-full text-left">
+                                    <div class="w-12 h-12 bg-blue-50 text-2xl rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">♿</div>
+                                    <div>
+                                        <span class="text-base font-bold text-slate-800 block">Beneficiário BPC/LOAS</span>
+                                        <span class="text-xs text-slate-400">Benefício assistencial (Idoso ou PWD)</span>
+                                    </div>
                                 </button>
                             </div>
                             <input type="hidden" id="input-perfil">
@@ -180,21 +256,28 @@
 
                         <!-- ETAPA 2: SERVIÇO -->
                         <div id="step-2" class="step-content">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-6">O que deseja fazer hoje?</h2>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">O que deseja fazer hoje?</h2>
+                            <p class="text-xs text-slate-500 mb-6">Escolha o tipo de operação desejada.</p>
                             <div class="grid gap-3">
-                                <button type="button" onclick="selectOption('servico', 'Dinheiro Novo')" class="card-choice p-5 rounded-2xl flex items-center justify-between group w-full">
+                                <button type="button" onclick="selectOption('servico', 'Dinheiro Novo / Cartão')" class="card-choice p-5 rounded-2xl flex items-center justify-between group w-full">
                                     <div class="flex items-center gap-4">
-                                        <div class="w-10 h-10 bg-[#0057FF] text-white rounded-lg flex items-center justify-center font-bold text-sm">R$</div>
-                                        <span class="text-base font-semibold">Novo Empréstimo / Cartão</span>
+                                        <div class="w-11 h-11 bg-[#0057FF] text-white rounded-xl flex items-center justify-center font-bold text-base shadow-md shadow-blue-500/20">R$</div>
+                                        <div class="text-left">
+                                            <span class="text-base font-bold text-slate-800 block">Novo Empréstimo / Cartão</span>
+                                            <span class="text-xs text-slate-400">Receber dinheiro novo em conta</span>
+                                        </div>
                                     </div>
-                                    <span class="text-slate-300">→</span>
+                                    <span class="text-slate-300 font-bold text-xl group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
-                                <button type="button" onclick="selectOption('servico', 'Reduzir Parcelas')" class="card-choice p-5 rounded-2xl flex items-center justify-between group w-full">
+                                <button type="button" onclick="selectOption('servico', 'Reduzir Parcelas (Portabilidade)')" class="card-choice p-5 rounded-2xl flex items-center justify-between group w-full">
                                     <div class="flex items-center gap-4">
-                                        <div class="w-10 h-10 bg-blue-50 text-xl rounded-lg flex items-center justify-center">📉</div>
-                                        <span class="text-base font-semibold">Reduzir Parcelas (Portabilidade)</span>
+                                        <div class="w-11 h-11 bg-blue-50 text-xl rounded-xl flex items-center justify-center">📉</div>
+                                        <div class="text-left">
+                                            <span class="text-base font-bold text-slate-800 block">Reduzir Parcelas (Portabilidade)</span>
+                                            <span class="text-xs text-slate-400">Baixar juros de contratos antigos</span>
+                                        </div>
                                     </div>
-                                    <span class="text-slate-300">→</span>
+                                    <span class="text-slate-300 font-bold text-xl group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
                             </div>
                             <input type="hidden" id="input-servico">
@@ -202,54 +285,76 @@
 
                         <!-- ETAPA 3: SIMULADOR -->
                         <div id="step-3" class="step-content">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-6">Faça uma simulação rápida</h2>
-                            <div class="space-y-6">
-                                <div>
-                                    <div class="flex justify-between items-end mb-3">
-                                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Valor pretendido</span>
-                                        <span class="text-2xl font-bold text-[#0057FF]" id="sim-val-display">R$ 5.000</span>
-                                    </div>
-                                    <input type="range" id="sim-range" min="1000" max="25000" step="500" value="5000" class="w-full cursor-pointer">
-                                </div>
-                                <div>
-                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">Em quantas vezes?</p>
-                                    <div class="grid grid-cols-5 gap-2" id="term-container"></div>
-                                </div>
-                                <div class="bg-[#0057FF] rounded-2xl p-6 text-white">
-                                    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-                                        <div>
-                                            <p class="text-[10px] font-semibold text-blue-200 uppercase mb-1">Parcela Estimada</p>
-                                            <p class="text-3xl font-bold" id="res-parcela">R$ 0,00</p>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-4">Faça uma simulação rápida</h2>
+                            <div class="space-y-5">
+                                
+                                <!-- Seletor com Botões de Mais e Menos Nítidos -->
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 shadow-inner">
+                                    <div class="flex items-center justify-between gap-3 mb-3">
+                                        <button type="button" 
+                                                onclick="adjustValue(-500)" 
+                                                class="w-12 h-12 bg-white border border-slate-300 rounded-xl font-black text-2xl text-slate-700 hover:bg-slate-100 hover:border-slate-400 transition shadow-sm active:scale-95 flex items-center justify-center select-none"
+                                                title="Diminuir R$ 500">
+                                            −
+                                        </button>
+                                        <div class="text-center">
+                                            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest block mb-0.5">Valor pretendido</span>
+                                            <span class="text-2xl md:text-3xl font-black text-[#0057FF]" id="sim-val-display">R$ 5.000</span>
                                         </div>
-                                        <div class="hidden md:block h-10 w-px bg-white/20"></div>
+                                        <button type="button" 
+                                                onclick="adjustValue(500)" 
+                                                class="w-12 h-12 bg-white border border-slate-300 rounded-xl font-black text-2xl text-slate-700 hover:bg-slate-100 hover:border-slate-400 transition shadow-sm active:scale-95 flex items-center justify-center select-none"
+                                                title="Aumentar R$ 500">
+                                            +
+                                        </button>
+                                    </div>
+                                    <input type="range" id="sim-range" min="1000" max="30000" step="500" value="5000" class="w-full cursor-pointer">
+                                </div>
+
+                                <!-- Opções de Parcelas Expandidas -->
+                                <div>
+                                    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest mb-2">Em quantas vezes?</p>
+                                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5" id="term-container"></div>
+                                </div>
+
+                                <!-- Resultado Estimado -->
+                                <div class="bg-gradient-to-r from-[#0057FF] to-[#003BB5] rounded-2xl p-5 text-white shadow-lg shadow-blue-500/20">
+                                    <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
                                         <div>
-                                            <p class="text-[10px] font-semibold text-blue-200 uppercase mb-1">Taxa Estimada</p>
-                                            <p class="text-lg font-bold">1,66% a.m.</p>
+                                            <p class="text-[10px] font-bold text-blue-200 uppercase mb-0.5">Parcela Estimada</p>
+                                            <p class="text-3xl font-black" id="res-parcela">R$ 110,79</p>
+                                        </div>
+                                        <div class="hidden sm:block h-10 w-px bg-white/20"></div>
+                                        <div>
+                                            <p class="text-[10px] font-bold text-blue-200 uppercase mb-0.5">Taxa Estimada</p>
+                                            <p class="text-base font-extrabold bg-white/10 px-3 py-1 rounded-lg border border-white/20">1,66% a.m.</p>
                                         </div>
                                     </div>
                                 </div>
-                                <button type="button" onclick="changeStep(1)" class="w-full py-4 bg-[#0057FF] text-white font-bold rounded-xl text-base hover:bg-[#003BB5] transition-all shadow-md">
-                                    Simular com meus dados
+
+                                <button type="button" onclick="changeStep(1)" class="w-full py-4 bg-[#0057FF] hover:bg-[#003BB5] text-white font-extrabold rounded-xl text-base transition-all shadow-lg shadow-blue-500/25 uppercase tracking-wide">
+                                    Contratar Agora
                                 </button>
                             </div>
                         </div>
 
                         <!-- ETAPA 4: DADOS PESSOAIS -->
                         <div id="step-4" class="step-content">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-6">Identificação básica</h2>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">Identificação Básica</h2>
+                            <p class="text-xs text-slate-500 mb-6">Preencha corretamente para localizarmos sua margem no sistema.</p>
                             <div class="space-y-4">
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">Nome Completo</label>
-                                    <input type="text" id="form-nome" placeholder="Digite seu nome" class="w-full bg-white border border-gray-200 p-3.5 rounded-xl focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium">
+                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1.5 ml-1">Nome Completo</label>
+                                    <input type="text" id="form-nome" placeholder="Digite seu nome completo" class="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium text-slate-800">
                                 </div>
                                 <div class="grid md:grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">CPF</label>
-                                        <input type="text" id="form-cpf" placeholder="000.000.000-00" maxlength="14" class="w-full bg-white border border-gray-200 p-3.5 rounded-xl focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium">
+                                        <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1.5 ml-1">CPF</label>
+                                        <input type="text" id="form-cpf" placeholder="000.000.000-00" maxlength="14" class="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium text-slate-800">
                                     </div>
                                     <div>
-                                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">Celular / WhatsApp</label>
-                                        <input type="text" id="form-tel" placeholder="(00) 00000-0000" maxlength="15" class="w-full bg-white border border-gray-200 p-3.5 rounded-xl focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium">
+                                        <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1.5 ml-1">Celular / WhatsApp</label>
+                                        <input type="text" id="form-tel" placeholder="(00) 00000-0000" maxlength="15" class="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none transition-all font-medium text-slate-800">
                                     </div>
                                 </div>
                             </div>
@@ -257,11 +362,12 @@
 
                         <!-- ETAPA 5: PAGAMENTO -->
                         <div id="step-5" class="step-content">
-                            <h2 class="text-2xl font-bold text-slate-900 mb-6">Dados do Benefício</h2>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-2">Dados do Benefício</h2>
+                            <p class="text-xs text-slate-500 mb-6">Onde você recebe o pagamento do seu benefício?</p>
                             <div class="space-y-4">
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">Onde você recebe seu salário?</label>
-                                    <select id="form-banco" class="w-full bg-white border border-gray-200 p-3.5 rounded-xl focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none font-medium appearance-none">
+                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1.5 ml-1">Onde você recebe seu salário?</label>
+                                    <select id="form-banco" class="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none font-medium text-slate-800 appearance-none cursor-pointer">
                                         <option value="">Selecione o banco...</option>
                                         <option>Bradesco</option>
                                         <option>Itaú</option>
@@ -270,33 +376,96 @@
                                         <option>AGIBANK</option>
                                         <option>Santander</option>
                                         <option>Crefisa</option>
-                                        <option>Outro</option>
+                                        <option>Mercantil do Brasil</option>
+                                        <option>Outro Banco</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5 ml-1">Melhor dia para pagamento</label>
-                                    <select id="form-dia" class="w-full bg-white border border-gray-200 p-3.5 rounded-xl focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none font-medium appearance-none">
-                                        <option value="">Selecione o dia...</option>
+                                    <label class="block text-[10px] font-extrabold text-slate-400 uppercase mb-1.5 ml-1">Dia de Recebimento do Benefício</label>
+                                    <select id="form-dia" class="w-full bg-slate-50 border border-slate-200 p-3.5 rounded-xl focus:bg-white focus:ring-2 focus:ring-[#0057FF]/20 focus:border-[#0057FF] outline-none font-medium text-slate-800 appearance-none cursor-pointer">
+                                        <option value="">Selecione o dia do seu pagamento...</option>
                                     </select>
+                                    <span class="text-[10px] text-slate-400 mt-1 block pl-1">*Dias válidos para folha de pagamento INSS.</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- ETAPA 6: SUCESSO -->
-                        <div id="step-6" class="step-content text-center py-4">
-                            <div class="w-16 h-16 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-5 text-2xl">✓</div>
-                            <h2 class="text-2xl font-bold text-slate-900 mb-3">Tudo pronto!</h2>
-                            <p class="text-slate-500 mb-6 text-sm">Recebemos sua simulação. Agora, para sua segurança, finalize o atendimento via WhatsApp para consultar as taxas liberadas para o seu CPF.</p>
-                            <button type="button" onclick="handleWhatsAppRedirect()" class="w-full py-4 bg-green-500 text-white font-bold rounded-xl text-lg hover:bg-green-600 transition-all shadow-lg flex items-center justify-center gap-2">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                                LIBERAR TAXAS AGORA
-                            </button>
+                        <!-- ETAPA 6: SUCESSO & ANÁLISE -->
+                        <div id="step-6" class="step-content py-2">
+                            
+                            <!-- Carregamento Tecnológico -->
+                            <div id="loading-state" class="text-center py-6">
+                                <div class="tech-loader-container mb-6">
+                                    <div class="tech-ring"></div>
+                                    <div class="tech-ring-reverse"></div>
+                                    <div class="tech-core" id="tech-percent">0%</div>
+                                </div>
+
+                                <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 rounded-full border border-slate-200 mb-3">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                                    <span class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider" id="tech-badge">SISTEMA ATIVO</span>
+                                </div>
+
+                                <h3 class="text-xl font-extrabold text-slate-800 mb-2" id="loading-title">Analisando seu Perfil</h3>
+                                
+                                <div class="max-w-xs mx-auto bg-slate-50 rounded-xl p-3 border border-slate-200/80 mb-4">
+                                    <p id="loading-status-text" class="text-xs font-semibold text-blue-600 transition-all duration-300 min-h-[32px] flex items-center justify-center">
+                                        Iniciando conexão segura com a rede bancária...
+                                    </p>
+                                </div>
+
+                                <!-- Barra de progresso tecnológica -->
+                                <div class="w-full bg-slate-100 rounded-full h-1.5 max-w-xs mx-auto overflow-hidden">
+                                    <div id="tech-bar" class="bg-gradient-to-r from-blue-500 to-emerald-500 h-full w-0 transition-all duration-300"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tela de Sucesso (Pré-Aprovado) -->
+                            <div id="approved-state" style="display: none;" class="text-center">
+                                
+                                <!-- Ícone de Checkmark Nítido -->
+                                <div class="w-20 h-20 bg-green-500/10 border-2 border-green-500/30 text-green-500 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl font-black shadow-lg shadow-green-500/10">
+                                    ✓
+                                </div>
+
+                                <span class="inline-block px-3 py-0.5 bg-green-100 text-green-800 font-extrabold text-[10px] rounded-full uppercase tracking-widest mb-2">
+                                    Análise Concluída
+                                </span>
+
+                                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-1">Pré-Aprovado!</h2>
+                                <p class="text-slate-600 mb-5 text-sm md:text-base">Olá, <strong id="final-name" class="text-slate-900 font-bold"></strong>. Temos uma excelente notícia para você!</p>
+                                
+                                <!-- Valor Liberado -->
+                                <div class="bg-gradient-to-br from-green-500 to-emerald-700 text-white rounded-2xl p-5 mb-5 shadow-xl shadow-green-500/20 relative overflow-hidden">
+                                    <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+                                    <p class="text-xs uppercase font-extrabold text-green-100 tracking-widest mb-1">Valor Liberado</p>
+                                    <p class="text-4xl md:text-5xl font-black tracking-tight" id="final-value">R$ 5.000</p>
+                                </div>
+
+                                <!-- Aviso Amarelo Nítido -->
+                                <div class="bg-amber-50 border-2 border-amber-200/80 rounded-2xl p-4 mb-6 text-left shadow-sm">
+                                    <p class="text-amber-900 font-extrabold text-sm mb-1 flex items-center gap-2">
+                                        <span class="text-lg">⚠️</span> Passos finais para receber:
+                                    </p>
+                                    <p class="text-amber-800 text-xs md:text-sm font-medium leading-relaxed">
+                                        Para ativar estes valores e concluir com segurança, chame nossa equipe agora no WhatsApp e solicite o link do <strong>Aplicativo de Contrato</strong>.
+                                    </p>
+                                </div>
+
+                                <!-- Botão de Chamada do WhatsApp Pulsando -->
+                                <button type="button" 
+                                        onclick="handleWhatsAppRedirect()" 
+                                        class="pulse-button w-full py-4 bg-green-500 hover:bg-green-600 text-white font-extrabold rounded-xl text-base md:text-lg transition-all shadow-xl shadow-green-500/30 flex items-center justify-center gap-3 active:scale-98">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                    CHAMAR NO WHATSAPP AGORA
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Navegação -->
-                        <div class="mt-8 flex flex-col md:flex-row gap-2" id="nav-container">
-                            <button type="button" id="prevBtn" onclick="changeStep(-1)" class="hidden md:block w-full md:w-1/3 py-3.5 bg-gray-50 text-slate-400 font-bold rounded-xl hover:bg-gray-100 transition-all text-xs uppercase tracking-widest">Voltar</button>
-                            <button type="button" id="nextBtn" onclick="changeStep(1)" class="w-full flex-1 py-3.5 btn-primary text-white font-bold rounded-xl text-base shadow-lg uppercase tracking-tight">Continuar</button>
+                        <div class="mt-6 flex flex-col md:flex-row gap-2" id="nav-container">
+                            <button type="button" id="prevBtn" onclick="changeStep(-1)" class="hidden md:block w-full md:w-1/3 py-3.5 bg-slate-100 text-slate-500 font-bold rounded-xl hover:bg-slate-200 transition-all text-xs uppercase tracking-widest">Voltar</button>
+                            <button type="button" id="nextBtn" onclick="changeStep(1)" class="w-full flex-1 py-3.5 btn-primary text-white font-extrabold rounded-xl text-base uppercase tracking-tight">Continuar</button>
                         </div>
 
                     </form>
@@ -305,12 +474,13 @@
         </div>
     </main>
 
-    <footer class="bg-[#003BB5] text-white py-12 px-6 mt-10">
-        <div class="max-w-7xl mx-auto space-y-8">
-            <div class="flex flex-col md:flex-row justify-between items-start gap-8 border-b border-white/10 pb-8">
+    <!-- Rodapé -->
+    <footer class="bg-[#002780] text-white py-10 px-6 mt-10">
+        <div class="max-w-7xl mx-auto space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-6 border-b border-white/10 pb-6">
                 <div class="max-w-xs">
-                    <span class="text-lg font-bold uppercase tracking-tight">Portal Consignado</span>
-                    <p class="text-[10px] text-blue-200 mt-2 font-medium">Oferecemos consultoria de crédito especializada com foco em transparência e taxas justas para você.</p>
+                    <span class="text-base font-extrabold uppercase tracking-tight">Portal Consignado</span>
+                    <p class="text-[10px] text-blue-200 mt-1.5 font-medium">Oferecemos consultoria de crédito especializada com foco em transparência e taxas justas para você.</p>
                 </div>
                 <div class="grid grid-cols-1 gap-1 text-[10px] text-blue-100 font-medium tracking-wide">
                     <p>CNPJ: 00.000.000/0001-00</p>
@@ -328,7 +498,7 @@
         let currentStep = 1;
         const totalSteps = 6;
         let selectedTerm = 84;
-        const phoneMain = "559981662357";
+        const phoneMain = "5599981662357";
 
         // Init
         window.onload = () => {
@@ -344,25 +514,31 @@
             for(let i=1; i<=totalSteps; i++) {
                 const dot = document.createElement('div');
                 dot.id = `dot-${i}`;
-                dot.className = "h-1 flex-1 rounded-full bg-gray-200 transition-all duration-300";
+                dot.className = "h-1 flex-1 rounded-full bg-slate-200 transition-all duration-300";
                 container.appendChild(dot);
             }
         }
 
+        // Dias restritos do dia 26 ao dia 9
         function initDays() {
             const select = document.getElementById('form-dia');
-            for(let i=1; i<=31; i++) {
-                const day = i < 10 ? '0' + i : i;
-                const opt = new Option(`Todo dia ${day}`, day);
+            const validDays = [26, 27, 28, 29, 30, 31, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+            
+            validDays.forEach(d => {
+                const dayStr = d < 10 ? '0' + d : d;
+                const opt = new Option(`Dia ${dayStr} de cada mês`, dayStr);
                 select.add(opt);
-            }
+            });
         }
 
+        // Mais opções de parcelas (12x, 24x, 36x, 48x, 60x, 72x, 84x)
         function initTerms() {
             const container = document.getElementById('term-container');
-            [36, 48, 60, 72, 84].forEach(t => {
+            const terms = [12, 24, 36, 48, 60, 72, 84];
+            
+            terms.forEach(t => {
                 const badge = document.createElement('div');
-                badge.className = `term-badge py-2.5 rounded-lg text-center font-bold text-[11px] ${t === 84 ? 'active' : ''}`;
+                badge.className = `term-badge py-2.5 rounded-xl text-center font-extrabold text-[11px] ${t === 84 ? 'active' : ''}`;
                 badge.innerText = `${t}x`;
                 badge.onclick = () => {
                     selectedTerm = t;
@@ -374,25 +550,38 @@
             });
         }
 
-        // Logic
+        // Ajuste pelos botões + e -
+        function adjustValue(delta) {
+            const range = document.getElementById('sim-range');
+            let val = parseInt(range.value) + delta;
+            if (val < parseInt(range.min)) val = parseInt(range.min);
+            if (val > parseInt(range.max)) val = parseInt(range.max);
+            range.value = val;
+            updateValueDisplay(val);
+        }
+
+        document.getElementById('sim-range').oninput = function() {
+            updateValueDisplay(parseInt(this.value));
+        };
+
+        function updateValueDisplay(val) {
+            document.getElementById('sim-val-display').innerText = `R$ ${val.toLocaleString('pt-BR')}`;
+            recalc();
+        }
+
+        function recalc() {
+            const val = parseInt(document.getElementById('sim-range').value);
+            const rate = 0.0166; // 1,66% a.m.
+            const pmt = val * ((rate * Math.pow(1 + rate, selectedTerm)) / (Math.pow(1 + rate, selectedTerm) - 1));
+            document.getElementById('res-parcela').innerText = `R$ ${pmt.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+        }
+
         function selectOption(id, val) {
             document.getElementById(`input-${id}`).value = val;
             const currentDiv = document.getElementById(`step-${currentStep}`);
             currentDiv.querySelectorAll('.card-choice').forEach(c => c.classList.remove('selected'));
             event.currentTarget.classList.add('selected');
-            setTimeout(() => changeStep(1), 200);
-        }
-
-        document.getElementById('sim-range').oninput = function() {
-            document.getElementById('sim-val-display').innerText = `R$ ${parseInt(this.value).toLocaleString('pt-BR')}`;
-            recalc();
-        };
-
-        function recalc() {
-            const val = parseInt(document.getElementById('sim-range').value);
-            const rate = 0.0166;
-            const pmt = val * ((rate * Math.pow(1 + rate, selectedTerm)) / (Math.pow(1 + rate, selectedTerm) - 1));
-            document.getElementById('res-parcela').innerText = `R$ ${pmt.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            setTimeout(() => changeStep(1), 250);
         }
 
         function changeStep(n) {
@@ -401,6 +590,58 @@
             updateStepView();
             const container = document.getElementById('form-container');
             window.scrollTo({ top: container.offsetTop - 80, behavior: 'smooth' });
+
+            if(currentStep === totalSteps) {
+                iniciarAnaliseFake();
+            }
+        }
+
+        // Carregamento Tecnológico com maior duração
+        function iniciarAnaliseFake() {
+            const loadingState = document.getElementById('loading-state');
+            const approvedState = document.getElementById('approved-state');
+            const statusText = document.getElementById('loading-status-text');
+            const percentText = document.getElementById('tech-percent');
+            const progressBar = document.getElementById('tech-bar');
+            
+            loadingState.style.display = 'block';
+            approvedState.style.display = 'none';
+            approvedState.classList.remove('active');
+            
+            const nomeCompleto = document.getElementById('form-nome').value.trim();
+            const primeiroNome = nomeCompleto.split(' ')[0];
+            const valorSimulado = document.getElementById('sim-val-display').innerText;
+
+            document.getElementById('final-name').innerText = primeiroNome || "Cliente";
+            document.getElementById('final-value').innerText = valorSimulado;
+
+            // Etapas de simulação com duração de ~5.5s
+            let progress = 0;
+            const steps = [
+                { percent: 18, text: "Consultando margem consignável no Dataprev..." },
+                { percent: 42, text: "Validando CPF e dados bancários..." },
+                { percent: 68, text: "Aplicando taxa promocional de 1,66% a.m...." },
+                { percent: 88, text: "Reservando valor pré-aprovado no sistema..." },
+                { percent: 100, text: "Crédito liberado com sucesso!" }
+            ];
+
+            let stepIdx = 0;
+            const interval = setInterval(() => {
+                if(stepIdx < steps.length) {
+                    progress = steps[stepIdx].percent;
+                    percentText.innerText = `${progress}%`;
+                    progressBar.style.width = `${progress}%`;
+                    statusText.innerText = steps[stepIdx].text;
+                    stepIdx++;
+                } else {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingState.style.display = 'none';
+                        approvedState.style.display = 'block';
+                        approvedState.classList.add('active');
+                    }, 600);
+                }
+            }, 1100);
         }
 
         function validate() {
@@ -408,11 +649,11 @@
                 const el = document.getElementById('custom-alert');
                 el.innerText = msg;
                 el.style.display = 'block';
-                setTimeout(() => el.style.display = 'none', 3000);
+                setTimeout(() => el.style.display = 'none', 3500);
             };
 
-            if (currentStep === 1 && !document.getElementById('input-perfil').value) return false;
-            if (currentStep === 2 && !document.getElementById('input-servico').value) return false;
+            if (currentStep === 1 && !document.getElementById('input-perfil').value) { showError("Por favor, selecione seu perfil."); return false; }
+            if (currentStep === 2 && !document.getElementById('input-servico').value) { showError("Selecione o que deseja fazer hoje."); return false; }
             
             if (currentStep === 4) {
                 const nome = document.getElementById('form-nome').value.trim();
@@ -425,7 +666,8 @@
             }
 
             if (currentStep === 5) {
-                if (!document.getElementById('form-banco').value) { showError("Selecione o banco que recebe o benefício."); return false; }
+                if (!document.getElementById('form-banco').value) { showError("Selecione o banco onde recebe o benefício."); return false; }
+                if (!document.getElementById('form-dia').value) { showError("Selecione o dia do seu pagamento."); return false; }
             }
 
             return true;
@@ -436,7 +678,6 @@
             document.getElementById('step-label').innerText = `Passo ${currentStep} de ${totalSteps}`;
             document.getElementById('step-percentage').innerText = `${Math.round((currentStep/totalSteps)*100)}%`;
             
-            // Progress Dots
             for(let i=1; i<=totalSteps; i++) {
                 const dot = document.getElementById(`dot-${i}`);
                 if(i < currentStep) { 
@@ -444,17 +685,16 @@
                 } else if(i === currentStep) { 
                     dot.style.background = "#0057FF"; 
                 } else { 
-                    dot.style.background = "#E5E7EB"; 
+                    dot.style.background = "#E2E8F0"; 
                 }
             }
 
-            // Buttons
             document.getElementById('prevBtn').classList.toggle('hidden', currentStep === 1 || currentStep === totalSteps);
             document.getElementById('nextBtn').classList.toggle('hidden', currentStep === 3 || currentStep === totalSteps);
             document.getElementById('nav-container').classList.toggle('hidden', currentStep === totalSteps);
         }
 
-        // Masks
+        // Máscaras de Entrada
         document.getElementById('form-cpf').oninput = function(e) {
             let v = e.target.value.replace(/\D/g, "");
             v = v.replace(/(\d{3})(\d)/, "$1.$2");
@@ -484,16 +724,16 @@
                 dia: document.getElementById('form-dia').value
             };
 
-            const text = `📌 *NOVA CONSULTA CONSIGNADO*\n\n` +
-                         `👤 *NOME:* ${data.nome}\n` +
+            const text = `📌 *SOLICITAÇÃO DE APLICATIVO DE CONTRATO*\n\n` +
+                         `👤 *Nome:* ${data.nome}\n` +
                          `🆔 *CPF:* ${data.cpf}\n` +
-                         `📱 *ZAP:* ${data.tel}\n\n` +
-                         `💰 *SIMULAÇÃO:* ${data.valor} em ${data.prazo}x\n` +
-                         `📉 *ESTIMATIVA:* ${data.parcela}\n\n` +
-                         `🏥 *PERFIL:* ${data.perfil}\n` +
-                         `🏦 *RECEBE EM:* ${data.banco} (Dia ${data.dia})\n` +
-                         `🛠️ *OBJETIVO:* ${data.servico}\n\n` +
-                         `_Desejo saber as taxas reais liberadas._`;
+                         `📱 *WhatsApp:* ${data.tel}\n\n` +
+                         `💰 *VALOR PRÉ-APROVADO:* ${data.valor} em ${data.prazo}x\n` +
+                         `📉 *PARCELA ESTIMADA:* ${data.parcela}\n\n` +
+                         `🏥 *Perfil:* ${data.perfil}\n` +
+                         `🏦 *Banco Recebimento:* ${data.banco} (Dia ${data.dia})\n` +
+                         `🛠️ *Objetivo:* ${data.servico}\n\n` +
+                         `✅ _Olá! Vi que meu crédito foi PRÉ-APROVADO. Por favor, me envie o link do Aplicativo de Contrato para que eu possa ativar e liberar os valores._`;
 
             window.open(`https://wa.me/${phoneMain}?text=${encodeURIComponent(text)}`, '_blank');
         }
